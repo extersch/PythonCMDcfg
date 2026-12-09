@@ -1,0 +1,45 @@
+import sys
+import os
+import time
+import subprocess
+import getpass
+
+def say_hi(name = "Hans"):
+    print("Hi, " + name + "\n")
+def outputview():
+    print(run.stderr)
+def sysexit():
+    os.system("cls")
+    sys.exit()
+def changewd(nextwd="../"):
+    if "C:/" in nextwd or "C:\\" in nextwd:
+        os.chdir(nextwd)
+        return
+    print(nextwd.encode("ASCII"))
+    os.chdir(os.getcwd() + "/" + nextwd)
+commands = {"output.view": outputview, "exit_prompt": sysexit, "cd": changewd, "sayhi": say_hi}
+simple_macros = {"clear": "cls", "ls": "dir", "rm": "del"}
+print("This is a custom prompt built in python, slow but easily configurable\n")
+os.system("cls")
+
+while True:
+    prompt =  "~ " + getpass.getuser() + "@" + os.environ['COMPUTERNAME'] + " ~\n" + os.getcwd().split("\\")[-1] + ">"
+    y = input(prompt)
+    
+    requires_output = False
+    for i in y.split(" "):
+        if i in simple_macros:
+            y = y.replace(i, simple_macros[i])
+            break
+    if y.split(" ")[0] in commands or y in commands:
+        if y.count(" ") > 0:
+            commands[y.split(" ")[0]](y.split(" ")[1])
+        else:
+            commands[y]()
+    else:
+        run = subprocess.run(y, shell=True, capture_output=False)
+    if requires_output:
+        if run.returncode == 0 and requires_output == True:
+            print(run.stdout)
+        else:
+            print("To view error run output.view")
