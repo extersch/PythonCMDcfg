@@ -8,7 +8,7 @@ import getpass
 def helpcmd():
     print("No help for you!\nyet.")
 def printworkingdir(void=0):
-    print("C:\\Users\\hans.langeloh\\pygui\\\n")
+    print(os.getcwd() + "\\\n")
     #print(os.getcwd() + "\\\n") #\\ is to add a backslash to the end
 def say_hi(name = "Hans"):
     print("Hi, " + name + "\n")
