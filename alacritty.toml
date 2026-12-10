@@ -1,0 +1,38 @@
+[general]
+working_directory = "C:/Users/terro"
+
+[window]
+level = "AlwaysOnTop"
+title = "Alacritty	"	
+dynamic_title = false
+padding = {x = 2, y = 0}
+decorations = "None"
+opacity = 0.5
+dimensions = {columns = 100, lines = 30}
+
+[scrolling]
+history = 10000
+
+
+[font]
+normal = {family = "Jetbrains Mono", style = "Bold"}
+bold = {family = "Jetbrains Mono", style = "Bold"}
+italic = {family = "Jetbrains Mono", style = "Italic"}
+bold_italic = {family = "Jetbrains Mono", style = "Bold Italic"}
+size = 11.0
+
+[terminal]
+shell = { program = "cmd.exe /K python C:/Users/terro/pygui/inf27cmd/inf27.py"}
+
+[colors.primary]
+background = "#614253"
+foreground = "#87CEEB"
+
+[cursor]
+style = {shape = "Underline", blinking = "Never"}
+unfocused_hollow = false
+thickness = 0.2
+
+[mouse]
+hide_when_typing = true
+	
